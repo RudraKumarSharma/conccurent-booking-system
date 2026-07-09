@@ -26,7 +26,7 @@ func NewRedisStore(rdb *redis.Client) *RedisStore {
 
 //sessionKey builds the reverse lookup key for a session
 func sessionKey(id string) string {
-	return fmt.Sprint("Session: %s", id)
+	return fmt.Sprintf("Session: %s", id)
 }
 
 func (s *RedisStore) Book(b Booking) error {

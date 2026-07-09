@@ -1,16 +1,20 @@
 package internal
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 var (
 	ErrSeatAlreadyBooked = errors.New("Seat already booked");
 )
 type Booking struct {
-	ID string
-	MovieID string
-	SeatID string
-	UserID string
-	Status string
+	ID        string
+	MovieID   string
+	SeatID    string
+	UserID    string
+	Status    string
+	ExpiresAt time.Time
 }
 type BookingStore interface {
 	Book(b Booking) error
