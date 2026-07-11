@@ -1,4 +1,4 @@
-package internal
+package booking
 
 import (
 	"sync"
@@ -6,10 +6,11 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+	"concurrent-seat-booking-system/internal/adapters/redis"
 )
 
 func TestConcurrentService_ExactlyOneWins(t *testing.T) {
-	store := NewConcurrentStore()
+	store := NewRedisStore(redis.NewClient("localhost:6379"))
 	svc := NewService(store)
 	const NumGoRoutines = 100_000
 

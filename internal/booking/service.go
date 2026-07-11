@@ -1,4 +1,4 @@
-package internal
+package booking
 
 type Service struct{
 	store BookingStore

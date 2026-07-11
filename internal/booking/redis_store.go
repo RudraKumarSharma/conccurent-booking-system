@@ -1,6 +1,8 @@
-package internal
+package booking
 
 import (
+	"context"
+	"encoding/json"
 	"fmt"
 	"log"
 	"time"
@@ -47,6 +49,22 @@ func (s *RedisStore) ListBookings(movieID string) []Booking {
 func (s *RedisStore) hold(b Booking) (Booking, error) {
 	id := uuid.New().String()
 	now := time.Now()
+	ctx := context.Background()
+	key := fmt.Sprintf("Seat:%s:%s", b.MovieID,b.SeatID)
+	
+	b.ID = id
+	val, _ := json.Marshal(b) // Marshal takes interface and returns byte[] slice and error
+
+	res := s.rdb.SetArgs(ctx, key, val, redis.SetArgs{
+		Mode: "NX",
+		TTL: defaultHoldTTL,
+	})
+	ok := res.Val() == "OK"
+	if !ok {
+		return Booking{}, ErrSeatAlreadyBooked
+	}
+
+	s.rdb.Set(ctx, sessionKey(id), key, defaultHoldTTL)
 
 	return Booking{
 		ID: id,

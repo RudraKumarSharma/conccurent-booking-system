@@ -1,4 +1,4 @@
-package internal
+package booking
 
 type MemoryStore struct {
 	bookings map[string]Booking
