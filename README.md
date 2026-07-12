@@ -12,9 +12,9 @@ A small Go project that explores concurrent seat booking and store-level content
 
 ## Demo Video
 
-<video controls width="100%" src="static/cinema%20booking.mp4">
-	Sorry, your browser does not support embedded video.
-</video>
+
+https://github.com/user-attachments/assets/6e7df101-8318-472f-bf9c-544f606db936
+
 
 The video file lives at `static/cinema booking.mp4`.
 
