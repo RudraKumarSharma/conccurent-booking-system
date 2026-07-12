@@ -10,6 +10,14 @@ A small Go project that explores concurrent seat booking and store-level content
 - Includes a Redis-backed store implementation that is being developed for session-based seat holds.
 - Contains a concurrency test that verifies only one goroutine can claim the same seat.
 
+## Demo Video
+
+<video controls width="100%" src="static/cinema%20booking.mp4">
+	Sorry, your browser does not support embedded video.
+</video>
+
+The video file lives at `static/cinema booking.mp4`.
+
 ## Project Structure
 
 - `cmd/main.go` - application entrypoint placeholder.
