@@ -5,8 +5,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/google/uuid"
 	"concurrent-seat-booking-system/internal/adapters/redis"
+
+	"github.com/google/uuid"
 )
 
 func TestConcurrentService_ExactlyOneWins(t *testing.T) {
@@ -24,7 +25,7 @@ func TestConcurrentService_ExactlyOneWins(t *testing.T) {
 	for i := range NumGoRoutines {
 		go func(userNum int) {
 			defer wg.Done()
-			err := svc.Book(Booking{
+			_, err := svc.Book(Booking{
 				MovieID: "Screen-1",
 				SeatID: "1A",
 				UserID: uuid.New().String(),
